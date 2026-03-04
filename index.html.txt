@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marry Me - විවාහ යෝජනා සේවාව</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-gold: #B8860B;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #f5f5f5;
+            --accent-red: #c41e3a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-gold);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .current-date {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Hero Section with Cover Photo */
+        .hero {
+            margin-top: 70px;
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .cover-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(26,26,46,0.3), rgba(26,26,46,0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-gold), #fff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #ccc;
+            max-width: 600px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            max-width: 1200px;
+            margin: -100px auto 3rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 100;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-image-container {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .profile-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-info h2 {
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Proposals Section */
+        .proposals-section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            margin: 1rem auto;
+        }
+
+        .proposals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .proposal-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .proposal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .proposal-card:hover::before {
+            left: 100%;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+        .proposal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .proposal-content {
+            padding: 1.5rem;
+        }
+
+        .proposal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .proposal-name {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        .proposal-age {
+            background: var(--accent-red);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .proposal-details {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .proposal-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-icon {
+            color: var(--primary-gold);
+        }
+
+        .view-profile-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .view-profile-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.5);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #888;
+        }
+
+        .footer-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #25D366;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-photo {
+                width: 200px;
+                height: 200px;
+            }
+
+            .proposals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Upload Section for Admin */
+        .admin-section {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px dashed var(--primary-gold);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--primary-gold);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Decorative Elements */
+        .gold-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="gold-pattern"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">💍 Marry Me</div>
+            <div class="current-date" id="currentDate"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Cover Photo -->
+    <section class="hero">
+        <img src="cover-photo.jpg" alt="Cover" class="cover-photo" id="coverPhoto">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>ඔබේ ජීවන සහකරුවා සොයාගන්න</h1>
+                <p>විශ්වසනීය විවාහ යෝජනා සේවාව - සිංහල, දෙමළ, මුස්ලිම් සහ වෙනත් සියලු ජාතීන්ට</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-card">
+            <div class="profile-image-container">
+                <img src="profile-photo.jpg" alt="Profile" class="profile-photo" id="profilePhoto">
+            </div>
+            <div class="profile-info">
+                <h2>Marry Me</h2>
+                <p class="subtitle">විශ්වසනීය විවාහ යෝජනා සේවාව</p>
+                <p style="margin-bottom: 1.5rem; line-height: 1.6; color: #ccc;">
+                    අපගේ සේවාව මගින් ඔබට සුදුසු ජීවන සහකරුවෙකු සොයාගැනීමට අවස්ථාව උදාකර දෙයි. 
+                    සියලු යෝජනා විස්තර සත්‍යාපනය කර ඇත.
+                </p>
+                <a href="https://wa.me/94782740199" class="contact-btn" target="_blank">
+                    <span>📱</span>
+                    <span>WhatsApp: 078 274 0199</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proposals Section -->
+    <section class="proposals-section">
+        <h2 class="section-title">නවතම විවාහ යෝජනා</h2>
+        
+        <div class="proposals-grid" id="proposalsGrid">
+            <!-- Proposals will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Admin Upload Section (Hidden by default, can be shown with ?admin=true) -->
+    <section class="admin-section" id="adminSection" style="display: none;">
+        <h3 style="color: var(--primary-gold); margin-bottom: 1rem;">ඡායාරූප උඩුගත කිරීම</h3>
+        
+        <div class="upload-area" onclick="document.getElementById('coverInput').click()">
+            <p>📷 Cover Photo උඩුගත කිරීමට මෙහි ක්ලික් කරන්න</p>
+            <input type="file" id="coverInput" class="file-input" accept="image/*" onchange="handleCoverUpload(event)">
+        </div>
+
+        <div class="upload-area" onclick="document.getElementById('profileInput').click()">
+            <p>👤 Profile Photo උඩුගත කිරීමට මෙහි ක්ලික් කරන්න (වම් පැත්තට)</p>
+            <input type="file" id="profileInput" class="file-input" accept="image/*" onchange="handleProfileUpload(event)">
+        </div>
+
+        <button class="upload-btn" onclick="addNewProposal()">+ නව යෝජනාවක් එකතු කරන්න</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="year"></span> Marry Me. සියලු හිමිකම් ඇවිරිණි.</p>
+        <a href="https://wa.me/94782740199" class="footer-whatsapp" target="_blank">
+            <span>📞</span>
+            <span>අමතන්න: 078 274 0199</span>
+        </a>
+    </footer>
+
+    <script>
+        // Set current date
+        function updateDate() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            };
+            const dateStr = now.toLocaleDateString('si-LK', options);
+            document.getElementById('currentDate').textContent = dateStr;
+            document.getElementById('year').textContent = now.getFullYear();
+        }
+        updateDate();
+
+        // Sample proposals data
+        const proposals = [
+            {
+                id: 1,
+                name: "සමන් කුමාර",
+                age: 28,
+                religion: "බෞද්ධ",
+                occupation: "Software Engineer",
+                location: "කොළඹ",
+                education: "BSc (Hons)",
+                image: "proposal1.jpg",
+                description: "විශ්වසනීය රැකියාවක් කරන තරුණයෙක්. විවාහයට සූදානම්."
+            },
+            {
+                id: 2,
+                name: "නදීෂා ප්‍රේමචන්ද්‍ර",
+                age: 25,
+                religion: "බෞද්ධ",
+                occupation: "Doctor",
+                location: "ගාල්ල",
+                education: "MBBS",
+                image: "proposal2.jpg",
+                description: "වෛද්‍යවරියක්. ගුණාත්මක පවුලකින් පැමිණෙන්නියක්."
+            },
+            {
+                id: 3,
+                name: "මොහමඩ් ෆාරුක්",
+                age: 30,
+                religion: "ඉස්ලාම්",
+                occupation: "Businessman",
+                location: "මහනුවර",
+                education: "MBA",
+                image: "proposal3.jpg",
+                description: "සාර්ථක ව්‍යාපාරිකයෙක්. විදේශ ගමන් බලාපොරොත්තුවක් නැත."
+            }
+        ];
+
+        // Render proposals
+        function renderProposals() {
+            const grid = document.getElementById('proposalsGrid');
+            grid.innerHTML = proposals.map(proposal => `
+                <div class="proposal-card">
+                    <img src="${proposal.image}" alt="${proposal.name}" class="proposal-image" onerror="this.src='https://via.placeholder.com/400x300/D4AF37/1a1a2e?text=${encodeURIComponent(proposal.name)}'">
+                    <div class="proposal-content">
+                        <div class="proposal-header">
+                            <h3 class="proposal-name">${proposal.name}</h3>
+                            <span class="proposal-age">${proposal.age} වසර</span>
+                        </div>
+                        <div class="proposal-details">
+                            <p><span class="detail-icon">🕉️</span> ${proposal.religion}</p>
+                            <p><span class="detail-icon">💼</span> ${proposal.occupation}</p>
+                            <p><span class="detail-icon">📍</span> ${proposal.location}</p>
+                            <p><span class="detail-icon">🎓</span> ${proposal.education}</p>
+                        </div>
+                        <p style="color: #888; font-size: 0.9rem; margin-bottom: 1rem;">${proposal.description}</p>
+                        <button class="view-profile-btn" onclick="contactProposal(${proposal.id})">වැඩි විස්තර</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderProposals();
+
+        // Contact function
+        function contactProposal(id) {
+            const proposal = proposals.find(p => p.id === id);
+            const message = `සුභ දවසක්! මම ${proposal.name} ගේ යෝජනාව ගැන වැඩි විස්තර දැනගැනීමට කැමතියි.`;
+            window.open(`https://wa.me/94782740199?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Image upload handlers
+        function handleCoverUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('coverPhoto').src = e.target.result;
+                    localStorage.setItem('coverPhoto', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleProfileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePhoto').src = e.target.result;
+                    localStorage.setItem('profilePhoto', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load saved images from localStorage
+        window.onload = function() {
+            const savedCover = localStorage.getItem('coverPhoto');
+            const savedProfile = localStorage.getItem('profilePhoto');
+            
+            if (savedCover) document.getElementById('coverPhoto').src = savedCover;
+            if (savedProfile) document.getElementById('profilePhoto').src = savedProfile;
+
+            // Check for admin mode
+            if (window.location.search.includes('admin=true')) {
+                document.getElementById('adminSection').style.display = 'block';
+            }
+        };
+
+        // Add new proposal
+        function addNewProposal() {
+            const name = prompt("නම:");
+            const age = prompt("වයස:");
+            const religion = prompt("ආගම:");
+            const occupation = prompt("රැකියාව:");
+            const location = prompt("ප්‍රදේශය:");
+            
+            if (name && age) {
+                const newProposal = {
+                    id: proposals.length + 1,
+                    name,
+                    age,
+                    religion: religion || "නොපෙන්වයි",
+                    occupation: occupation || "නොපෙන්වයි",
+                    location: location || "නොපෙන්වයි",
+                    education: "නොපෙන්වයි",
+                    image: "https://via.placeholder.com/400x300/D4AF37/1a1a2e?text=" + encodeURIComponent(name),
+                    description: "නව යෝජනාවක්"
+                };
+                proposals.push(newProposal);
+                renderProposals();
+                alert("යෝජනාව සාර්ථකව එකතු කරන ලදී!");
+            }
+        }
+
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
